@@ -1,0 +1,42 @@
+{
+  "name": "aegisflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Autonomous Solana Micro-Treasury & Routing Sentinel for OOBE Protocol's Steve Capital Agent Challenge",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "aegis:simulate": "tsx scripts/cli.ts simulate",
+    "aegis:verify": "tsx scripts/cli.ts verify",
+    "aegis:export": "tsx scripts/cli.ts export"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^3.11.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^15.5.0",
+    "tailwindcss": "^4.3.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

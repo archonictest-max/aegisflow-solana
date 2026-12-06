@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+out/
+build/
+next-env.d.ts
+
+# Environment files (keep .env.example tracked)
+.env*
+!.env.example
+
+# Test coverage
+coverage/
+
+# Local private/runtime data snapshots
+data/*.local.json
+
+# OS & TypeScript metadata
+.DS_Store
+*.tsbuildinfo
+
+# Deployment & debug logs
+.vercel
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
