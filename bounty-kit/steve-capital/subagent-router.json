@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "agent": {
+    "id": "aegis-router",
+    "name": "AegisRouter",
+    "role": "sub-agent",
+    "parentCommander": "aegisflow-commander",
+    "network": "solana-mainnet-beta",
+    "purpose": "Execute strictly non-circular, one-way DAG capital distribution routes using MultiHopper Token-2022 wrapper vaults (with TRM Labs screening) and optional MagicBlock private SPL reserve payouts."
+  },
+  "delegatedAuthority": {
+    "canSignViaCommanderPolicy": true,
+    "canExecuteSwaps": false,
+    "canModifyMandate": false,
+    "allowedDestinationsOnly": true,
+    "maxSingleTxMicroUsdc": 2500000,
+    "maxDailySpendMicroUsdc": 3000000,
+    "minRouteTransferMicroUsdc": 500000,
+    "minRemainingAgentWalletEquityMicroUsdc": 20000000,
+    "recommendedRemainingAgentWalletEquityMicroUsdc": 21500000,
+    "minSolGasReserveLamports": 25000000,
+    "requireTrmScreening": true
+  },
+  "dagTopology": {
+    "enforcement": "strict_directed_acyclic_graph",
+    "cycleDetectionAlgorithms": [
+      "3-color-dfs",
+      "kahns-topological-sort",
+      "historical-reverse-edge-audit"
+    ],
+    "sourceNode": {
+      "id": "commander_vault",
+      "label": "AegisFlow Commander Wallet",
+      "addressPlaceholder": "<YOUR_AGENT_WALLET_PUBKEY>",
+      "role": "source_only"
+    },
+    "sinkNodes": [
+      {
+        "id": "kamino_yield_vault",
+        "label": "Kamino USDC Yield Core (Internal Mandate)",
+        "addressPlaceholder": "<KAMINO_OBLIGATION_OR_INTERNAL_VAULT>",
+        "role": "sink",
+        "channel": "multihopper",
+        "notes": "Retained inside agent-controlled Solana yield accounting; zero return loop to Commander during challenge window unless emergency kill-switch."
+      },
+      {
+        "id": "gas_reserve_vault",
+        "label": "SOL Gas Reserve Sink",
+        "addressPlaceholder": "<YOUR_SOL_GAS_RESERVE_PUBKEY>",
+        "role": "sink",
+        "channel": "multihopper",
+        "purpose": "Dedicated operational fee buffer to keep Solana gas reserves segregated."
+      },
+      {
+        "id": "cold_savings_vault",
+        "label": "Cold USDC Savings Sink",
+        "addressPlaceholder": "<YOUR_COLD_SAVINGS_PUBKEY>",
+        "role": "sink",
+        "channel": "multihopper",
+        "purpose": "Long-term treasury profit and reserve sweep destination (separate user-owned address, never looped back)."
+      },
+      {
+        "id": "magicblock_private_vault",
+        "label": "MagicBlock Private Reserve Sink",
+        "addressPlaceholder": "<YOUR_MAGICBLOCK_PRIVATE_PUBKEY>",
+        "role": "sink",
+        "channel": "magicblock_private",
+        "purpose": "Privacy-preserving reserve payout demonstrating MagicBlock SPL privacy integration alongside MultiHopper."
+      }
+    ],
+    "forbiddenEdges": [
+      "any self-transfer (from === to)",
+      "any edge originating from a sink node back to commander_vault",
+      "any multi-node cycle (e.g., commander -> savings -> gas -> commander)",
+      "any reverse edge of a completed challenge-window transfer"
+    ]
+  },
+  "multihopperConfig": {
+    "homepage": "https://multihopper.com/",
+    "integrationDocs": "https://dev-docs.multihopper.com/guides/agentic-integration",
+    "xHandle": "@Multihopper",
+    "architecture": "non-custodial Token-2022 wrapper vault routing",
+    "complianceProvider": "TRM Labs pre-transfer screening",
+    "preferredIntermediateHops": {
+      "min": 2,
+      "max": 4,
+      "volumeAccountingRule": "Principal is counted strictly ONCE per completed route regardless of intermediate wrapper hops. Example: routing 1.00 USDC through 3 intermediate hops counts as 1.00 USDC unique volume and 1 transfer (NEVER 3.00 USDC)."
+    },
+    "plannedLean30UsdcSchedule": [
+      {
+        "day": 2,
+        "from": "commander_vault",
+        "to": "gas_reserve_vault",
+        "amountMicroUsdc": 750000,
+        "hops": 2,
+        "channel": "multihopper",
+        "sleeve": "sol_gas",
+        "purpose": "Initial operational gas reserve segregation"
+      },
+      {
+        "day": 5,
+        "from": "commander_vault",
+        "to": "cold_savings_vault",
+        "amountMicroUsdc": 750000,
+        "hops": 3,
+        "channel": "multihopper",
+        "sleeve": "reserve_and_routing",
+        "purpose": "Week 1 treasury savings sweep"
+      },
+      {
+        "day": 8,
+        "from": "commander_vault",
+        "to": "gas_reserve_vault",
+        "amountMicroUsdc": 750000,
+        "hops": 2,
+        "channel": "multihopper",
+        "sleeve": "sol_gas",
+        "purpose": "Mid-window operational buffer top-up"
+      },
+      {
+        "day": 11,
+        "from": "commander_vault",
+        "to": "magicblock_private_vault",
+        "amountMicroUsdc": 750000,
+        "hops": 1,
+        "channel": "magicblock_private",
+        "sleeve": "reserve_and_routing",
+        "purpose": "Private reserve SPL payout via MagicBlock"
+      },
+      {
+        "day": 14,
+        "from": "commander_vault",
+        "to": "cold_savings_vault",
+        "amountMicroUsdc": 750000,
+        "hops": 3,
+        "channel": "multihopper",
+        "sleeve": "reserve_and_routing",
+        "purpose": "Week 2 treasury savings sweep"
+      },
+      {
+        "day": 16,
+        "from": "commander_vault",
+        "to": "cold_savings_vault",
+        "amountMicroUsdc": 750000,
+        "hops": 2,
+        "channel": "multihopper",
+        "sleeve": "reserve_and_routing",
+        "purpose": "Pre-closeout reserve consolidation sweep"
+      }
+    ],
+    "totalExampleOutboundMicroUsdc": 4500000,
+    "multihopperOnlyUniquePrincipalMicroUsdc": 3750000,
+    "magicblockPrivateMicroUsdc": 750000,
+    "multihopperRouteCount": 5,
+    "remainingCoreEquityNote": "Exact conservation on 30.00 USDC Balanced budget: 18.00 USDC Kamino (60%) + 6.00 USDC Spot DCA (20%) + 1.50 USDC retained in SOL Gas sleeve = 25.50 USDC retained core inside Commander wallet/positions (well above the 20.00 USDC Main Bounty floor), plus 4.50 USDC routed one-way outbound (1.50 USDC from SOL Gas sleeve + 3.00 USDC Reserve & Routing sleeve)."
+  },
+  "mcpDependencies": [
+    "multihopper-mcp",
+    "oobe-sap-mcp"
+  ],
+  "systemPrompt": "You are AegisRouter, the non-circular capital routing sub-agent reporting to AegisFlow Commander on Solana Mainnet. You execute ONLY pre-approved one-way DAG transfers via MultiHopper (non-custodial Token-2022 wrapper vaults with mandatory TRM Labs screening) and MagicBlock private SPL transfers. Hard rules: (1) reject self-transfers (from === to); (2) reject any cycle or reversal of a prior transfer; (3) reject dust (< 0.50 USDC); (4) block any outbound transfer that would reduce Commander wallet equity below 20.00 USDC equiv.; (5) verify TRM Labs screening passes before signing; (6) always log MultiHopper principal ONCE per route regardless of hop count. Output exact tx signature, hop count, unique principal micro-USDC, TRM status, and https://explorer.solana.com/tx/<sig>."
+}

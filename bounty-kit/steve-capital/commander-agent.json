@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": "1.0.0",
+  "kit": "aegisflow-steve-capital",
+  "agent": {
+    "id": "aegisflow-commander",
+    "name": "AegisFlow Commander",
+    "tagline": "Autonomous Solana Micro-Treasury & Routing Sentinel",
+    "role": "commander",
+    "network": "solana-mainnet-beta",
+    "platform": "https://steve.oobeprotocol.ai/",
+    "walletPlaceholder": "<YOUR_AGENT_WALLET_PUBKEY>",
+    "baseAsset": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6
+    },
+    "gasAsset": {
+      "symbol": "SOL",
+      "decimals": 9
+    },
+    "challengeWindow": {
+      "listing": "https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
+      "startIso": "2026-12-06T00:00:00Z",
+      "deadlineIso": "2026-12-24T22:59:00Z",
+      "winnerAnnouncementBy": "2027-01-10",
+      "targetTracks": [
+        "main-bounty",
+        "multihopper-track",
+        "acedatacloud-track"
+      ]
+    }
+  },
+  "mandatePolicy": {
+    "description": "Default lean 30 USDC balanced micro-treasury policy (mirrors src/lib/types.ts integer micro-USDC and basis-point units).",
+    "totalCapitalMicroUsdc": 30000000,
+    "minBountyCapitalMicroUsdc": 20000000,
+    "recommendedSafetyBufferMicroUsdc": 21500000,
+    "capitalTiersSupportedMicroUsdc": {
+      "leanMinimum": 20000000,
+      "recommendedBalanced": 30000000,
+      "enhancedSplit": 50000000
+    },
+    "regime": "balanced",
+    "maxSingleTxMicroUsdc": 6000000,
+    "maxDailySpendMicroUsdc": 10000000,
+    "maxSlippageBps": 50,
+    "minSolGasReserveLamports": 25000000,
+    "maxWeeklyDrawdownBps": 500,
+    "reverseSwapCooldownMinutes": 720,
+    "minRouteTransferMicroUsdc": 500000,
+    "requireTrmScreening": true,
+    "killSwitchActive": false,
+    "allowedProtocols": [
+      "kamino",
+      "jupiter",
+      "orca",
+      "raydium",
+      "meteora",
+      "multihopper",
+      "magicblock",
+      "acedatacloud"
+    ],
+    "blockedActions": [
+      "leverage_or_perpetuals",
+      "unverified_memecoin_sniping",
+      "circular_or_self_transfers",
+      "wash_trading_or_rapid_reverse_swaps",
+      "private_key_export_or_logging",
+      "duplicate_or_repetitive_paid_mcp_prompts"
+    ]
+  },
+  "regimeAllocationMatrixBps": {
+    "defensive": {
+      "sentimentRange": {
+        "min": -100,
+        "max": -20
+      },
+      "volatilityOverride": true,
+      "kaminoYieldBps": 7000,
+      "spotDcaBps": 1000,
+      "solGasBps": 1000,
+      "reserveAndRoutingBps": 1000,
+      "totalBps": 10000,
+      "notes": "Triggered by negative macro/Solana sentiment (<= -20), protocol incident alerts, or heightened volatility."
+    },
+    "balanced": {
+      "sentimentRange": {
+        "min": -19,
+        "max": 39
+      },
+      "volatilityOverride": false,
+      "kaminoYieldBps": 6000,
+      "spotDcaBps": 2000,
+      "solGasBps": 1000,
+      "reserveAndRoutingBps": 1000,
+      "totalBps": 10000,
+      "notes": "Default operating regime for steady principal preservation, Kamino carry, and disciplined SOL micro-DCA."
+    },
+    "opportunistic": {
+      "sentimentRange": {
+        "min": 40,
+        "max": 100
+      },
+      "volatilityOverride": false,
+      "kaminoYieldBps": 4500,
+      "spotDcaBps": 3500,
+      "solGasBps": 1000,
+      "reserveAndRoutingBps": 1000,
+      "totalBps": 10000,
+      "notes": "Only activated when AegisIntel confirms constructive catalysts without elevated drawdown or protocol risk."
+    }
+  },
+  "default30UsdcBalancedSlices": {
+    "kaminoYieldMicroUsdc": 18000000,
+    "spotDcaMicroUsdc": 6000000,
+    "solGasMicroUsdc": 3000000,
+    "reserveAndRoutingMicroUsdc": 3000000,
+    "stagedDeploymentNote": "Initial 18.00 USDC Kamino allocation is deposited in 3x 6.00 USDC tranches across Days 1-3 so every transaction obeys maxSingleTxMicroUsdc (6.00 USDC) and maxDailySpendMicroUsdc (10.00 USDC)."
+  },
+  "circuitBreakers": [
+    {
+      "code": "KILL_SWITCH_ACTIVE",
+      "severity": "hard_block",
+      "trigger": "Owner enables manual pause or emergency halt flag.",
+      "action": "Reject all swaps, deposits, and outbound routes; allow read-only balance and position checks only."
+    },
+    {
+      "code": "DRAWDOWN_CIRCUIT_BREAKER",
+      "severity": "hard_block",
+      "trigger": "Rolling 7-day portfolio drawdown exceeds 500 bps (5.0%).",
+      "action": "Shift regime to defensive (70/10/10/10), suspend spot DCA buys, retain Kamino USDC carry, notify owner."
+    },
+    {
+      "code": "BELOW_MINIMUM_BOUNTY_CAPITAL",
+      "severity": "hard_block_outbound",
+      "trigger": "Projected agent wallet equity drops below 20,000,000 micro-USDC (20.00 USDC equiv.).",
+      "action": "Block all outbound external sink transfers so Main Bounty >= 20 USDC qualification remains intact."
+    },
+    {
+      "code": "BREACHES_SOL_GAS_FLOOR",
+      "severity": "hard_block",
+      "trigger": "Projected SOL balance drops below 25,000,000 lamports (0.025 SOL).",
+      "action": "Block non-gas actions until SOL reserve is topped up within daily cap."
+    },
+    {
+      "code": "EXCEEDS_MAX_SLIPPAGE",
+      "severity": "hard_block",
+      "trigger": "Quoted swap slippage exceeds 50 bps (0.50%).",
+      "action": "Abort quote; re-route across Jupiter/Orca/Raydium/Meteora or defer to next cycle."
+    },
+    {
+      "code": "EXCEEDS_SINGLE_TX_CAP",
+      "severity": "hard_block",
+      "trigger": "Single instruction value exceeds 6,000,000 micro-USDC (6.00 USDC).",
+      "action": "Split into compliant tranches scheduled across separate blocks/days."
+    },
+    {
+      "code": "EXCEEDS_DAILY_SPEND_CAP",
+      "severity": "hard_block",
+      "trigger": "Rolling 24h cumulative spend exceeds 10,000,000 micro-USDC (10.00 USDC).",
+      "action": "Defer non-urgent execution to next UTC day."
+    },
+    {
+      "code": "REVERSE_SWAP_COOLDOWN",
+      "severity": "hard_block",
+      "trigger": "Opposite-direction swap of same pair attempted within 720 minutes (12h) without verified regime change.",
+      "action": "Block swap to prevent accidental wash-trade or ping-pong patterns."
+    },
+    {
+      "code": "DAG_CYCLE_OR_REVERSAL",
+      "severity": "hard_block",
+      "trigger": "Proposed transfer creates A->A, A->B->A, multi-node cycle, or reverses a historical challenge-window edge.",
+      "action": "Reject route immediately before transaction signing."
+    },
+    {
+      "code": "TRM_SCREENING_REQUIRED",
+      "severity": "hard_block",
+      "trigger": "MultiHopper route missing TRM Labs pre-transfer screening pass.",
+      "action": "Block route until screening completes cleanly."
+    }
+  ],
+  "subAgentDelegations": [
+    {
+      "id": "aegis-yield",
+      "name": "AegisYield",
+      "configFile": "subagent-yield.json",
+      "scope": "Kamino USDC lending deposits + guarded micro-DCA swaps via Jupiter/Orca/Meteora/Raydium through SAP MCP.",
+      "maxSingleTxMicroUsdc": 6000000,
+      "maxDailySpendMicroUsdc": 8000000,
+      "canTransferExternally": false,
+      "canModifyMandate": false
+    },
+    {
+      "id": "aegis-router",
+      "name": "AegisRouter",
+      "configFile": "subagent-router.json",
+      "scope": "Strictly non-circular one-way DAG splits via MultiHopper Token-2022 wrapper vaults (TRM Labs screened) and MagicBlock private SPL reserve payouts.",
+      "maxSingleTxMicroUsdc": 2500000,
+      "maxDailySpendMicroUsdc": 3000000,
+      "canTransferExternally": true,
+      "allowedSinkVaultsOnly": true,
+      "canModifyMandate": false
+    },
+    {
+      "id": "aegis-intel",
+      "name": "AegisIntel",
+      "configFile": "subagent-intel.json",
+      "scope": "Ace Data Cloud 6-step paid multimedia treasury briefing pipeline, macro/protocol risk scan, and deterministic sentiment score reporting.",
+      "maxSingleTxMicroUsdc": 0,
+      "canSignOnChainTransactions": false,
+      "usesPaidAceCreditsOnly": true,
+      "canModifyMandate": false
+    }
+  ],
+  "killSwitchProtocol": {
+    "manualTriggers": [
+      "Owner sends chat command: 'AEGIS HALT' or 'KILL SWITCH ON'",
+      "Owner sets killSwitchActive = true inside Steve Capital mandate panel"
+    ],
+    "automaticTriggers": [
+      "Rolling 7-day drawdown > 500 bps (5.0%)",
+      "Verified exploit or pause advisory affecting Kamino, Jupiter, Orca, Raydium, Meteora, or MultiHopper reported by AegisIntel",
+      "Two consecutive failed mainnet transactions with unexpected program errors",
+      "RPC discrepancy or TRM Labs screening error on any destination address"
+    ],
+    "recoveryRequirements": [
+      "Explicit human owner confirmation message: 'AEGIS RESUME <REGIME>'",
+      "Verified wallet balances and Solana Explorer finality of last transaction",
+      "Confirm no active protocol incident via fresh AegisIntel scan"
+    ]
+  },
+  "arenaTelemetryAndAudit": {
+    "logEveryAction": true,
+    "requiredLogFields": [
+      "timestampIso",
+      "regime",
+      "subAgentId",
+      "protocol",
+      "actionType",
+      "amountMicroUsdc",
+      "quoteSlippageBps",
+      "txSignature",
+      "explorerUrl",
+      "policyCheckResult",
+      "rationale"
+    ],
+    "systemPromptFile": "commander-prompt.md",
+    "mcpConfigFile": "../mcp/mcp-workspace-config.json"
+  }
+}

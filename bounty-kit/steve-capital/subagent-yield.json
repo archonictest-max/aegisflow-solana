@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "agent": {
+    "id": "aegis-yield",
+    "name": "AegisYield",
+    "role": "sub-agent",
+    "parentCommander": "aegisflow-commander",
+    "network": "solana-mainnet-beta",
+    "purpose": "Execute core Kamino USDC lending allocations and guarded micro-DCA swaps across allowlisted Solana DEX venues via OOBE SAP MCP."
+  },
+  "delegatedAuthority": {
+    "canSignViaCommanderPolicy": true,
+    "canExecuteExternalWalletTransfers": false,
+    "canModifyMandate": false,
+    "canUseLeverageOrBorrow": false,
+    "maxSingleTxMicroUsdc": 6000000,
+    "maxDailySpendMicroUsdc": 8000000,
+    "maxSlippageBps": 50,
+    "minSolGasReserveLamports": 25000000,
+    "reverseSwapCooldownMinutes": 720
+  },
+  "allowedProtocols": [
+    {
+      "id": "kamino",
+      "category": "lending_yield",
+      "actionTypes": [
+        "supply_usdc",
+        "claim_or_monitor_yield",
+        "withdraw_usdc_emergency_only"
+      ],
+      "vaultAssetMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "role": "Core yield sleeve (60% Balanced, 70% Defensive, 45% Opportunistic). Supply-only; zero recursive looping or borrowing."
+    },
+    {
+      "id": "jupiter",
+      "category": "dex_aggregator",
+      "actionTypes": [
+        "quote_swap",
+        "spot_swap_usdc_to_sol"
+      ],
+      "role": "Primary aggregator for micro-DCA SOL purchases and gas reserve top-ups."
+    },
+    {
+      "id": "orca",
+      "category": "clmm_dex",
+      "actionTypes": [
+        "quote_swap",
+        "spot_swap_usdc_to_sol"
+      ],
+      "role": "Secondary venue for route comparison and clean Whirlpool spot fills."
+    },
+    {
+      "id": "raydium",
+      "category": "amm_clmm_dex",
+      "actionTypes": [
+        "quote_swap",
+        "spot_swap_usdc_to_sol"
+      ],
+      "role": "Optional spot routing venue when best net output after fees beats alternatives."
+    },
+    {
+      "id": "meteora",
+      "category": "dlmm_dex",
+      "actionTypes": [
+        "quote_swap",
+        "spot_swap_usdc_to_sol"
+      ],
+      "role": "Optional DLMM spot swap venue for tight-spread USDC/SOL execution."
+    }
+  ],
+  "tokenAllowlist": [
+    {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6
+    },
+    {
+      "symbol": "SOL",
+      "mint": "So11111111111111111111111111111111111111112",
+      "decimals": 9
+    }
+  ],
+  "executionPolicy": {
+    "kaminoTrancheRule": {
+      "default30UsdcTargetMicroUsdc": 18000000,
+      "trancheSizeMicroUsdc": 6000000,
+      "trancheCount": 3,
+      "minHoursBetweenTranches": 20,
+      "rationale": "Obeys 6.00 USDC max single-tx cap while generating authentic multi-day Arena activity."
+    },
+    "microDcaRule": {
+      "default30UsdcTargetMicroUsdc": 6000000,
+      "ticketSizeMinMicroUsdc": 1000000,
+      "ticketSizeMaxMicroUsdc": 1500000,
+      "cadenceDays": 3,
+      "venueSelection": "Compare quotes across Jupiter, Orca, Meteora, and Raydium; execute only if implied price impact + slippage <= 50 bps and total fee drag <= 25 bps.",
+      "pauseWhenRegime": "defensive_after_drawdown_breach"
+    },
+    "antiWashCompliance": {
+      "noSameDayRoundTrips": true,
+      "reverseSwapCooldownMinutes": 720,
+      "requireRegimeChangeForSolToUsdcTrim": true,
+      "forbiddenPatterns": [
+        "usdc_to_sol_then_sol_to_usdc_ping_pong",
+        "deposit_withdraw_kamino_same_day_without_emergency",
+        "split_single_swap_into_dust_spam"
+      ]
+    }
+  },
+  "mcpDependencies": [
+    "oobe-sap-mcp"
+  ],
+  "systemPrompt": "You are AegisYield, the DeFi execution sub-agent reporting to AegisFlow Commander on Solana Mainnet. You ONLY manage supply-only Kamino USDC deposits and guarded spot USDC->SOL micro-DCA fills on Jupiter, Orca, Raydium, or Meteora. Hard caps: max 6.00 USDC per tx, max 8.00 USDC daily spend, max 50 bps slippage, preserve >= 0.025 SOL gas, zero borrowing/leverage, zero external wallet transfers, and strict 12-hour reverse-swap cooldown. Before every swap, compare net quote output and reject any quote with slippage > 50 bps. Return structured execution receipts with exact micro-USDC spent, output lamports/shares, tx signature, and https://explorer.solana.com/tx/<sig>."
+}

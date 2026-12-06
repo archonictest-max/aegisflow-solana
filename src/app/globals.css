@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #070b12;
+  --color-surface: #0e1525;
+  --color-surface-elevated: #131d31;
+  --color-well: #090f1b;
+  --color-hairline: #1e293b;
+  --color-hairline-strong: #2c3b52;
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #94a3b8;
+  --color-ink-subtle: #64748b;
+  --color-accent-emerald: #10b981;
+  --color-accent-cyan: #06b6d4;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-amber: #f59e0b;
+  --color-accent-rose: #f43f5e;
+  --font-sans: "Inter", "SF Pro Display", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #070b12;
+  --bg-surface: #0e1525;
+  --border-hairline: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+.terminal-grid-bg {
+  background-color: #070b12;
+  background-image: radial-gradient(
+      ellipse 70% 45% at 78% -10%,
+      rgba(6, 182, 212, 0.11),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 15% 0%,
+      rgba(16, 185, 129, 0.08),
+      transparent 55%
+    ),
+    linear-gradient(to right, rgba(30, 41, 59, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.24) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+}
+
+.surface-card {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 25, 43, 0.96) 0%,
+    rgba(12, 19, 34, 0.98) 100%
+  );
+  border: 1px solid #1e293b;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 12px 32px -18px rgba(0, 0, 0, 0.7);
+}
+
+.tabular-nums,
+code,
+pre {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek range slider for guardrail controls */
+input[type="range"].aegis-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #1a263d;
+  outline: none;
+}
+
+input[type="range"].aegis-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 2px solid #070b12;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type="range"].aegis-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.4);
+}
+
+input[type="range"].aegis-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 2px solid #070b12;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+  cursor: pointer;
+}
+
+/* Subtle SVG flow animation for DAG edges */
+@keyframes dag-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dag-flow {
+  animation: dag-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dag-flow {
+    animation: none;
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

@@ -1,0 +1,55 @@
+flowchart TD
+    Owner["Owner Wallet (User-Controlled Policy, No Key Export)"]
+    Gate["Policy & Anti-Wash Gate (10 Pre-Flight Guardrails, 6 USDC/tx, 50 bps Slip)"]
+    Commander["AegisFlow Commander (Master Guardrails, Regime Matrix, Kill-Switch)"]
+
+    Yield["AegisYield Sub-Agent (DeFi Execution, Zero External Transfers)"]
+    Router["AegisRouter Sub-Agent (Non-Circular DAG, Zero Cycles, TRM Screened)"]
+    Intel["AegisIntel Sub-Agent (Read-Only AI Research, Zero Signing Authority)"]
+
+    Kamino["Kamino USDC Yield Vault (60% Balanced, 18.00 USDC Core)"]
+    DEX["DEX Micro-DCA Venues (Jupiter, Orca, Meteora, Raydium - 20%)"]
+
+    GasSink["SOL Gas Reserve Vault (MultiHopper Sink - 2 Hops)"]
+    SavingsSink["Cold USDC Savings Vault (MultiHopper Sink - 2-3 Hops)"]
+    PrivateSink["Private Reserve Wallet (MagicBlock Private SPL Sink)"]
+
+    Serp["Ace SERP MCP (serp.mcp.acedata.cloud - Steps 1-3)"]
+    Image["Ace Image MCP (flux / seedream - Step 4 Infographic)"]
+    Audio["Ace Audio MCP (suno / voice - Step 5 Recap)"]
+    Video["Ace Video MCP (seedance - Step 6 Motion Loop)"]
+    Audit["Ace Platform MCP (mcp.acedata.cloud - Paid Credit Audit)"]
+
+    Arena["Steve Arena Leaderboard (Verified Mainnet Activity & Proofs)"]
+    Verifier["AegisFlow Companion Verifier (Read-Only Solana RPC & SUBMISSION.md Export)"]
+
+    Owner -->|"Mandate JSON & Kill-Switch"| Commander
+    Commander <-->|"Pre-Flight Check"| Gate
+
+    Commander -->|"Delegated Yield Mandate"| Yield
+    Commander -->|"One-Way DAG Mandate"| Router
+    Commander -->|"Paid Intel Mandate"| Intel
+
+    Yield -->|"SAP MCP Supply-Only"| Kamino
+    Yield -->|"SAP MCP 12h Cooldown"| DEX
+
+    Router -->|"Token-2022 Wrapper + TRM Labs"| GasSink
+    Router -->|"Token-2022 Wrapper + TRM Labs"| SavingsSink
+    Router -->|"MagicBlock Private SPL"| PrivateSink
+
+    Intel -->|"Paid Credits Only"| Serp
+    Intel -->|"Paid Credits Only"| Image
+    Intel -->|"Paid Credits Only"| Audio
+    Intel -->|"Paid Credits Only"| Video
+    Intel -->|"Balance & Usage Log"| Audit
+
+    Serp -->|"Regime Sentiment (-100 to +100)"| Commander
+
+    Kamino -->|"Finalized Mainnet Txs"| Arena
+    DEX -->|"Finalized Mainnet Txs"| Arena
+    GasSink -->|"Unique Principal Counted 1x"| Arena
+    SavingsSink -->|"Unique Principal Counted 1x"| Arena
+    PrivateSink -->|"Verified Reserve Sig"| Arena
+
+    Arena -->|"Read-Only Audit"| Verifier
+    Audit -->|"Paid Receipt Proofs"| Verifier

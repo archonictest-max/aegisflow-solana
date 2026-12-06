@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "AegisFlow MCP Workspace connection template for Steve Capital OS (https://steve.oobeprotocol.ai/). SECURITY: Contains placeholder credentials ONLY. Never commit real API keys, bearer tokens, or private keys.",
+  "workspaceNotes": {
+    "steveCapitalPortal": "https://steve.oobeprotocol.ai/",
+    "oobeDocs": "https://www.oobeprotocol.ai/",
+    "multihopperDocs": "https://dev-docs.multihopper.com/guides/agentic-integration",
+    "aceDataCloudConsole": "https://platform.acedata.cloud/",
+    "voiceAudioToggleNotice": "IMPORTANT: When connecting inside Steve Capital's MCP Workspace UI, confirm the exact catalog toggle name for voice/audio generation (e.g., whether a dedicated Fish TTS / voice synthesis MCP or Suno audio MCP is exposed under the Ace Data Cloud Audio category) before executing Step 5 of AegisIntel.",
+    "paidCreditsNotice": "Ace Data Cloud track qualification requires >= 5 successful paid service requests funded by PURCHASED Ace credits. Free trial credits are excluded."
+  },
+  "mcpServers": {
+    "oobe-sap-mcp": {
+      "enabled": true,
+      "category": "native_defi_execution",
+      "transport": "managed_steve_capital_builtin",
+      "assignedAgents": [
+        "aegisflow-commander",
+        "aegis-yield",
+        "aegis-router"
+      ],
+      "capabilities": [
+        "kamino_usdc_lending",
+        "jupiter_spot_swap",
+        "orca_spot_swap",
+        "raydium_spot_swap",
+        "meteora_spot_swap",
+        "magicblock_private_spl_transfer",
+        "solana_balance_read"
+      ],
+      "notes": "Enabled natively inside Steve Capital OS; bind to agent wallet <YOUR_AGENT_WALLET_PUBKEY> via UI."
+    },
+    "multihopper-mcp": {
+      "enabled": true,
+      "category": "non_custodial_routing",
+      "transport": "streamable-http",
+      "docsUrl": "https://dev-docs.multihopper.com/guides/agentic-integration",
+      "url": "<CONFIRM_EXACT_MULTIHOPPER_MCP_URL_IN_STEVE_CAPITAL_CATALOG>",
+      "assignedAgents": [
+        "aegis-router"
+      ],
+      "compliance": {
+        "wrapperStandard": "Token-2022 non-custodial vault",
+        "screeningProvider": "TRM Labs",
+        "enforceNonCircularDag": true,
+        "principalCountedOnce": true
+      },
+      "notes": "Toggle the official MultiHopper partner MCP inside Steve Capital's MCP Workspace catalog, or paste the endpoint documented at https://dev-docs.multihopper.com/guides/agentic-integration."
+    },
+    "acedatacloud-platform": {
+      "enabled": true,
+      "category": "ai_platform_audit",
+      "transport": "streamable-http",
+      "url": "https://mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ACEDATACLOUD_API_TOKEN"
+      },
+      "assignedAgents": [
+        "aegis-intel"
+      ],
+      "purpose": "Inspect Ace Data Cloud credit balance and usage audit logs for paid-credit proof."
+    },
+    "acedatacloud-serp": {
+      "enabled": true,
+      "category": "web_and_news_intel",
+      "transport": "streamable-http",
+      "url": "https://serp.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ACEDATACLOUD_API_TOKEN"
+      },
+      "assignedAgents": [
+        "aegis-intel"
+      ],
+      "purpose": "Steps 1, 2, and 3: Google Search & Google News macro, protocol security, and Solana APY scans."
+    },
+    "acedatacloud-flux": {
+      "enabled": true,
+      "category": "image_generation",
+      "transport": "streamable-http",
+      "url": "https://flux.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ACEDATACLOUD_API_TOKEN"
+      },
+      "assignedAgents": [
+        "aegis-intel"
+      ],
+      "purpose": "Step 4 (primary): 16:9 AegisFlow treasury briefing infographic card."
+    },
+    "acedatacloud-seedream": {
+      "enabled": false,
+      "category": "image_generation_fallback",
+      "transport": "streamable-http",
+      "url": "https://seedream.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ACEDATACLOUD_API_TOKEN"
+      },
+      "assignedAgents": [
+        "aegis-intel"
+      ],
+      "purpose": "Step 4 (optional alternate image model if preferred over Flux inside Steve Capital UI)."
+    },
+    "acedatacloud-suno": {
+      "enabled": true,
+      "category": "audio_and_voice_briefing",
+      "transport": "streamable-http",
+      "url": "https://suno.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ACEDATACLOUD_API_TOKEN"
+      },
+      "assignedAgents": [
+        "aegis-intel"
+      ],
+      "purpose": "Step 5: Treasury recap audio brief. Verify exact voice/TTS vs. Suno toggle inside Steve Capital's MCP Workspace UI before running."
+    },
+    "acedatacloud-seedance": {
+      "enabled": true,
+      "category": "video_generation",
+      "transport": "streamable-http",
+      "url": "https://seedance.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_ACEDATACLOUD_API_TOKEN"
+      },
+      "assignedAgents": [
+        "aegis-intel"
+      ],
+      "purpose": "Step 6: 5-8s animated autonomous routing motion clip for the public X showcase thread."
+    }
+  },
+  "envVarReference": {
+    "SOLANA_RPC_URL": "https://api.mainnet-beta.solana.com",
+    "NEXT_PUBLIC_AEGIS_AGENT_WALLET": "<YOUR_AGENT_WALLET_PUBKEY>",
+    "ACEDATACLOUD_API_TOKEN": "YOUR_ACEDATACLOUD_API_TOKEN"
+  }
+}

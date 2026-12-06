@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">AegisFlow — Autonomous Solana Micro-Treasury &amp; Routing Sentinel Architecture</title>
+  <desc id="diagram-desc">16:9 dark-mode architecture diagram illustrating Owner Policy, AegisFlow Commander, AegisYield, AegisRouter, AegisIntel, OOBE SAP MCP DeFi venues, MultiHopper Token-2022 non-circular DAG with TRM Labs screening, MagicBlock private reserve, Ace Data Cloud hosted MCP servers, Steve Arena leaderboard, and the read-only companion verifier.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+
+    <!-- Subtle background grid -->
+    <pattern id="bg-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#111C30" stroke-width="1"/>
+    </pattern>
+
+    <!-- Ambient radial glows -->
+    <radialGradient id="glow-emerald" cx="18%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cyan" cx="50%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="84%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Commander top accent gradient -->
+    <linearGradient id="grad-commander" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+
+    <!-- Emblem gradient -->
+    <linearGradient id="grad-emblem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+
+    <!-- Card soft shadow -->
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#02050B" flood-opacity="0.55"/>
+    </filter>
+
+    <!-- Arrowhead markers -->
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#06B6D4"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1600" height="900" fill="#070B12"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#bg-grid)"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#glow-emerald)"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#glow-cyan)"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#glow-violet)"/>
+
+  <!-- Outer subtle frame -->
+  <rect x="18" y="16" width="1564" height="868" rx="16" fill="none" stroke="#182235" stroke-width="1"/>
+
+  <!-- ==================== HEADER BAND ==================== -->
+  <g id="header">
+    <!-- Hex/Shield brand emblem -->
+    <rect x="56" y="34" width="46" height="46" rx="11" fill="#0E1525" stroke="url(#grad-emblem)" stroke-width="2"/>
+    <path d="M 79 44 L 91 50 L 91 61 C 91 67 85.8 71.8 79 74 C 72.2 71.8 67 67 67 61 L 67 50 Z" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 74 58 L 78 62 L 85 54" fill="none" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Brand title & badge -->
+    <text x="116" y="57" class="sans" font-size="24" font-weight="800" fill="#F8FAFC" letter-spacing="0.8">AEGISFLOW</text>
+    <rect x="276" y="38" width="234" height="22" rx="11" fill="#0B2521" stroke="#10B981" stroke-width="1" stroke-opacity="0.7"/>
+    <circle cx="290" cy="49" r="3.5" fill="#10B981"/>
+    <text x="301" y="53" class="mono" font-size="10.2" font-weight="600" fill="#34D399">SOLANA MAINNET · STEVE CAPITAL</text>
+    <text x="116" y="77" class="sans" font-size="13" fill="#94A3B8">Autonomous Solana Micro-Treasury &amp; Routing Sentinel — 4-Agent Non-Circular System Architecture</text>
+
+    <!-- Right-side compact bounty KPI pills -->
+    <g transform="translate(1118, 35)">
+      <rect x="0" y="0" width="134" height="44" rx="9" fill="#0E1525" stroke="#293548" stroke-width="1"/>
+      <text x="12" y="17" class="mono" font-size="9.5" fill="#94A3B8" letter-spacing="0.6">TOTAL POOL</text>
+      <text x="12" y="34" class="mono" font-size="12.5" font-weight="700" fill="#FBBF24">$500 · 3 TRACKS</text>
+
+      <rect x="146" y="0" width="134" height="44" rx="9" fill="#0E1525" stroke="#293548" stroke-width="1"/>
+      <text x="158" y="17" class="mono" font-size="9.5" fill="#94A3B8" letter-spacing="0.6">WORKING CAPITAL</text>
+      <text x="158" y="34" class="mono" font-size="12.5" font-weight="700" fill="#34D399">20–50 USDC</text>
+
+      <rect x="292" y="0" width="134" height="44" rx="9" fill="#0E1525" stroke="#293548" stroke-width="1"/>
+      <text x="304" y="17" class="mono" font-size="9.5" fill="#94A3B8" letter-spacing="0.6">DEADLINE (UTC)</text>
+      <text x="304" y="34" class="mono" font-size="12.5" font-weight="700" fill="#22D3EE">DEC 24 · 22:59</text>
+    </g>
+
+    <line x1="56" y1="98" x2="1544" y2="98" stroke="#1E293B" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== TIER 1: OWNER, COMMANDER & POLICY GATE ==================== -->
+  <g id="tier-1">
+    <!-- Owner Wallet Card -->
+    <g filter="url(#card-shadow)">
+      <rect x="56" y="130" width="314" height="126" rx="12" fill="#0E1525" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="56" y="130" width="4" height="126" rx="2" fill="#10B981"/>
+      <text x="76" y="153" class="mono" font-size="10" font-weight="700" fill="#10B981" letter-spacing="0.8">LAYER 0 · HUMAN CONTROL</text>
+      <text x="76" y="177" class="sans" font-size="17" font-weight="700" fill="#F8FAFC">Owner Wallet &amp; Policy</text>
+      <line x1="76" y1="189" x2="350" y2="189" stroke="#1E293B" stroke-width="1"/>
+      <text x="76" y="209" class="mono" font-size="11" fill="#CBD5E1">• Self-custody funding (no key export)</text>
+      <text x="76" y="227" class="mono" font-size="11" fill="#CBD5E1">• Floor: &gt;= 20.00 USDC retained</text>
+      <text x="76" y="245" class="mono" font-size="11" fill="#34D399">• Override: AEGIS HALT / RESUME</text>
+    </g>
+
+    <!-- Connector: Owner -> Commander -->
+    <line x1="370" y1="193" x2="438" y2="193" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+    <rect x="373" y="168" width="62" height="18" rx="4" fill="#070B12" stroke="#10B981" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="404" y="180" text-anchor="middle" class="mono" font-size="9" fill="#34D399">Mandate</text>
+
+    <!-- Master Commander Card -->
+    <g filter="url(#card-shadow)">
+      <rect x="446" y="120" width="692" height="144" rx="14" fill="#0E1525" stroke="#334155" stroke-width="1.5"/>
+      <rect x="446" y="120" width="692" height="4" rx="2" fill="url(#grad-commander)"/>
+      <text x="468" y="146" class="mono" font-size="10.2" font-weight="700" fill="#22D3EE" letter-spacing="0.8">LAYER 1 · MASTER ORCHESTRATOR</text>
+      <rect x="928" y="131" width="188" height="21" rx="10" fill="#172033" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="1022" y="145" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#FBBF24">DEFAULT: 30 USDC BALANCED</text>
+
+      <text x="468" y="174" class="sans" font-size="22" font-weight="800" fill="#F8FAFC">AegisFlow Commander</text>
+      <text x="468" y="194" class="sans" font-size="12.5" fill="#94A3B8">Regime Matrix Engine · Exact Micro-USDC Integer Allocator · Sub-Agent Delegation &amp; Kill-Switch</text>
+
+      <!-- 3 Regime Chips -->
+      <rect x="468" y="208" width="208" height="42" rx="8" fill="#09101E" stroke="#1E293B" stroke-width="1"/>
+      <text x="480" y="224" class="mono" font-size="9.6" font-weight="700" fill="#94A3B8">DEFENSIVE (score &lt;= -20)</text>
+      <text x="480" y="240" class="mono" font-size="10.5" fill="#CBD5E1">70% Kam · 10% DCA · 10 · 10</text>
+
+      <rect x="688" y="208" width="208" height="42" rx="8" fill="#0A1F1D" stroke="#10B981" stroke-width="1.2"/>
+      <text x="700" y="224" class="mono" font-size="9.6" font-weight="700" fill="#34D399">BALANCED (-19 to +39) ★</text>
+      <text x="700" y="240" class="mono" font-size="10.5" fill="#ECFDF5">60% Kam · 20% DCA · 10 · 10</text>
+
+      <rect x="908" y="208" width="208" height="42" rx="8" fill="#09101E" stroke="#1E293B" stroke-width="1"/>
+      <text x="920" y="224" class="mono" font-size="9.6" font-weight="700" fill="#A78BFA">OPPORTUNISTIC (&gt;= +40)</text>
+      <text x="920" y="240" class="mono" font-size="10.5" fill="#CBD5E1">45% Kam · 35% DCA · 10 · 10</text>
+    </g>
+
+    <!-- Connector: Commander <-> Guardrail Gate -->
+    <line x1="1146" y1="193" x2="1206" y2="193" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="5 4" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+    <rect x="1144" y="168" width="64" height="18" rx="4" fill="#070B12" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="1176" y="180" text-anchor="middle" class="mono" font-size="9" fill="#FBBF24">10 Checks</text>
+
+    <!-- Guardrail Gate Card -->
+    <g filter="url(#card-shadow)">
+      <rect x="1214" y="130" width="330" height="126" rx="12" fill="#0E1525" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="1540" y="130" width="4" height="126" rx="2" fill="#F59E0B"/>
+      <text x="1232" y="153" class="mono" font-size="10" font-weight="700" fill="#F59E0B" letter-spacing="0.8">PRE-FLIGHT INVARIANTS</text>
+      <text x="1232" y="177" class="sans" font-size="17" font-weight="700" fill="#F8FAFC">Hard Guardrail Gate</text>
+      <line x1="1232" y1="189" x2="1522" y2="189" stroke="#1E293B" stroke-width="1"/>
+      <text x="1232" y="209" class="mono" font-size="10.8" fill="#CBD5E1">Max Tx: 6.00 USDC</text>
+      <text x="1386" y="209" class="mono" font-size="10.8" fill="#CBD5E1">Day: 10.00 USDC</text>
+      <text x="1232" y="227" class="mono" font-size="10.8" fill="#CBD5E1">Slip: &lt;= 50 bps</text>
+      <text x="1386" y="227" class="mono" font-size="10.8" fill="#CBD5E1">Gas: &gt;= 0.025 SOL</text>
+      <text x="1232" y="245" class="mono" font-size="10.8" fill="#FBBF24">DD Stop: 5.0% / 7d</text>
+      <text x="1386" y="245" class="mono" font-size="10.8" fill="#FBBF24">Swap CD: 12h</text>
+    </g>
+  </g>
+
+  <!-- ==================== CONNECTORS: TIER 1 -> TIER 2 (ZERO CROSSINGS) ==================== -->
+  <g id="connectors-1-2">
+    <!-- Commander -> AegisYield (emerald) -->
+    <path d="M 560 264 L 560 296 L 292 296 L 292 324" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emerald)"/>
+    <rect x="358" y="286" width="128" height="20" rx="5" fill="#070B12" stroke="#10B981" stroke-opacity="0.55" stroke-width="0.9"/>
+    <text x="422" y="299" text-anchor="middle" class="mono" font-size="9.5" fill="#34D399">Yield Mandate</text>
+
+    <!-- Commander -> AegisRouter (cyan) -->
+    <path d="M 800 264 L 800 324" fill="none" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+    <rect x="720" y="286" width="160" height="20" rx="5" fill="#070B12" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="0.9"/>
+    <text x="800" y="299" text-anchor="middle" class="mono" font-size="9.5" fill="#22D3EE">One-Way DAG Mandate</text>
+
+    <!-- Commander -> AegisIntel (violet, lower lane y=304) -->
+    <path d="M 996 264 L 996 304 L 1262 304 L 1262 324" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+    <rect x="1062" y="294" width="132" height="20" rx="5" fill="#070B12" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="0.9"/>
+    <text x="1128" y="307" text-anchor="middle" class="mono" font-size="9.5" fill="#C4B5FD">Intel Mandate</text>
+
+    <!-- Feedback: AegisIntel -> Commander (violet dashed, upper lane y=279 — strictly disjoint from y=304) -->
+    <path d="M 1356 328 L 1356 279 L 1072 279 L 1072 269" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+    <rect x="1152" y="269" width="160" height="19" rx="5" fill="#070B12" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="0.9"/>
+    <text x="1232" y="282" text-anchor="middle" class="mono" font-size="9" fill="#DDD6FE">Regime Signal (-100..+100)</text>
+  </g>
+
+  <!-- ==================== TIER 2: 3 SPECIALIST SUB-AGENTS ==================== -->
+  <g id="tier-2">
+    <!-- Sub-Agent 1: AegisYield -->
+    <g filter="url(#card-shadow)">
+      <rect x="56" y="330" width="472" height="122" rx="12" fill="#0E1525" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.3"/>
+      <rect x="56" y="330" width="472" height="3.5" rx="2" fill="#10B981"/>
+      <text x="76" y="354" class="mono" font-size="10" font-weight="700" fill="#10B981" letter-spacing="0.7">LAYER 2 · SUB-AGENT 1</text>
+      <rect x="374" y="340" width="134" height="20" rx="10" fill="#0A231E" stroke="#10B981" stroke-opacity="0.5" stroke-width="0.9"/>
+      <text x="441" y="353" text-anchor="middle" class="mono" font-size="9.2" fill="#34D399">NO EXT. TRANSFERS</text>
+      <text x="76" y="382" class="sans" font-size="19" font-weight="700" fill="#F8FAFC">AegisYield</text>
+      <text x="76" y="402" class="sans" font-size="12.2" fill="#94A3B8">Supply-only Kamino USDC lending &amp; guarded spot micro-DCA swaps</text>
+
+      <rect x="76" y="416" width="132" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="142" y="432" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Cap: 6 USDC / tx</text>
+      <rect x="218" y="416" width="132" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="284" y="432" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Day: 8 USDC max</text>
+      <rect x="360" y="416" width="148" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="434" y="432" text-anchor="middle" class="mono" font-size="10" fill="#34D399">Zero Borrow / Perps</text>
+    </g>
+
+    <!-- Sub-Agent 2: AegisRouter -->
+    <g filter="url(#card-shadow)">
+      <rect x="564" y="330" width="472" height="122" rx="12" fill="#0E1525" stroke="#06B6D4" stroke-opacity="0.65" stroke-width="1.3"/>
+      <rect x="564" y="330" width="472" height="3.5" rx="2" fill="#06B6D4"/>
+      <text x="584" y="354" class="mono" font-size="10" font-weight="700" fill="#06B6D4" letter-spacing="0.7">LAYER 2 · SUB-AGENT 2</text>
+      <rect x="896" y="340" width="120" height="20" rx="10" fill="#08242D" stroke="#06B6D4" stroke-opacity="0.5" stroke-width="0.9"/>
+      <text x="956" y="353" text-anchor="middle" class="mono" font-size="9.2" fill="#22D3EE">STRICT ZERO-CYCLE</text>
+      <text x="584" y="382" class="sans" font-size="19" font-weight="700" fill="#F8FAFC">AegisRouter</text>
+      <text x="584" y="402" class="sans" font-size="12.2" fill="#94A3B8">Non-circular one-way DAG routing · 3-color DFS &amp; Kahn's audit</text>
+
+      <rect x="584" y="416" width="136" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="652" y="432" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Dust: &gt;= 0.50 USDC</text>
+      <rect x="730" y="416" width="136" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="798" y="432" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Principal: 1x Only</text>
+      <rect x="876" y="416" width="140" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="946" y="432" text-anchor="middle" class="mono" font-size="10" fill="#22D3EE">TRM Labs Required</text>
+    </g>
+
+    <!-- Sub-Agent 3: AegisIntel -->
+    <g filter="url(#card-shadow)">
+      <rect x="1072" y="330" width="472" height="122" rx="12" fill="#0E1525" stroke="#8B5CF6" stroke-opacity="0.65" stroke-width="1.3"/>
+      <rect x="1072" y="330" width="472" height="3.5" rx="2" fill="#8B5CF6"/>
+      <text x="1092" y="354" class="mono" font-size="10" font-weight="700" fill="#A78BFA" letter-spacing="0.7">LAYER 2 · SUB-AGENT 3</text>
+      <rect x="1384" y="340" width="140" height="20" rx="10" fill="#1C1436" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="0.9"/>
+      <text x="1454" y="353" text-anchor="middle" class="mono" font-size="9.2" fill="#C4B5FD">READ-ONLY · 0 SIGN</text>
+      <text x="1092" y="382" class="sans" font-size="19" font-weight="700" fill="#F8FAFC">AegisIntel</text>
+      <text x="1092" y="402" class="sans" font-size="12.2" fill="#94A3B8">6-step paid multimedia treasury briefing &amp; protocol risk scorer</text>
+
+      <rect x="1092" y="416" width="136" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="1160" y="432" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Target: 6 / 5 Paid</text>
+      <rect x="1238" y="416" width="136" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="1306" y="432" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Unique Prompts</text>
+      <rect x="1384" y="416" width="140" height="24" rx="5" fill="#09101E" stroke="#1E293B"/>
+      <text x="1454" y="432" text-anchor="middle" class="mono" font-size="10" fill="#C4B5FD">Zero Trial Credits</text>
+    </g>
+  </g>
+
+  <!-- ==================== CONNECTORS: TIER 2 -> TIER 3 ==================== -->
+  <g id="connectors-2-3">
+    <line x1="292" y1="452" x2="292" y2="496" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+    <rect x="216" y="463" width="152" height="20" rx="5" fill="#070B12" stroke="#10B981" stroke-opacity="0.5" stroke-width="0.9"/>
+    <text x="292" y="476" text-anchor="middle" class="mono" font-size="9.5" fill="#34D399">OOBE SAP MCP (DeFi)</text>
+
+    <line x1="800" y1="452" x2="800" y2="496" stroke="#06B6D4" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+    <rect x="706" y="463" width="188" height="20" rx="5" fill="#070B12" stroke="#06B6D4" stroke-opacity="0.5" stroke-width="0.9"/>
+    <text x="800" y="476" text-anchor="middle" class="mono" font-size="9.5" fill="#22D3EE">MultiHopper + MagicBlock</text>
+
+    <line x1="1308" y1="452" x2="1308" y2="496" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow-violet)"/>
+    <rect x="1220" y="463" width="176" height="20" rx="5" fill="#070B12" stroke="#8B5CF6" stroke-opacity="0.5" stroke-width="0.9"/>
+    <text x="1308" y="476" text-anchor="middle" class="mono" font-size="9.5" fill="#C4B5FD">HTTP Streamable MCP</text>
+  </g>
+
+  <!-- ==================== TIER 3: EXECUTION, DAG SINKS & ACE MCP ==================== -->
+  <g id="tier-3">
+    <!-- Column 1: SAP MCP DeFi Venues -->
+    <g filter="url(#card-shadow)">
+      <rect x="56" y="502" width="472" height="210" rx="12" fill="#0B1220" stroke="#10B981" stroke-opacity="0.35" stroke-width="1.2"/>
+      <text x="76" y="525" class="mono" font-size="10" font-weight="700" fill="#34D399" letter-spacing="0.7">LAYER 3A · SAP MCP — SOLANA DEFI VENUES</text>
+
+      <!-- Kamino Card -->
+      <rect x="76" y="538" width="432" height="72" rx="9" fill="#0E1525" stroke="#1E293B" stroke-width="1"/>
+      <rect x="76" y="538" width="3.5" height="72" rx="1.5" fill="#10B981"/>
+      <text x="92" y="560" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Kamino USDC Yield Vault</text>
+      <rect x="366" y="546" width="128" height="20" rx="5" fill="#0A231E" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="430" y="559" text-anchor="middle" class="mono" font-size="9.6" font-weight="700" fill="#34D399">60% · 18.00 USDC</text>
+      <text x="92" y="580" class="sans" font-size="11.5" fill="#94A3B8">3 × 6.00 USDC staged supply tranches (Days 1–3)</text>
+      <text x="92" y="598" class="mono" font-size="9.8" fill="#64748B">Mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</text>
+
+      <!-- DEX Venues Card -->
+      <rect x="76" y="622" width="432" height="74" rx="9" fill="#0E1525" stroke="#1E293B" stroke-width="1"/>
+      <rect x="76" y="622" width="3.5" height="74" rx="1.5" fill="#10B981"/>
+      <text x="92" y="644" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Spot Micro-DCA Venues (USDC → SOL)</text>
+      <rect x="374" y="630" width="120" height="20" rx="5" fill="#0A231E" stroke="#10B981" stroke-opacity="0.5"/>
+      <text x="434" y="643" text-anchor="middle" class="mono" font-size="9.6" font-weight="700" fill="#34D399">20% · 6.00 USDC</text>
+
+      <rect x="92" y="656" width="94" height="26" rx="5" fill="#09101E" stroke="#243248"/>
+      <text x="139" y="673" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#E2E8F0">Jupiter</text>
+      <rect x="194" y="656" width="94" height="26" rx="5" fill="#09101E" stroke="#243248"/>
+      <text x="241" y="673" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#E2E8F0">Orca</text>
+      <rect x="296" y="656" width="94" height="26" rx="5" fill="#09101E" stroke="#243248"/>
+      <text x="343" y="673" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#E2E8F0">Meteora</text>
+      <rect x="398" y="656" width="96" height="26" rx="5" fill="#09101E" stroke="#243248"/>
+      <text x="446" y="673" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#E2E8F0">Raydium</text>
+    </g>
+
+    <!-- Column 2: MultiHopper Token-2022 DAG + MagicBlock -->
+    <g filter="url(#card-shadow)">
+      <rect x="564" y="502" width="472" height="210" rx="12" fill="#0B1220" stroke="#06B6D4" stroke-opacity="0.35" stroke-width="1.2"/>
+      <text x="584" y="525" class="mono" font-size="10" font-weight="700" fill="#22D3EE" letter-spacing="0.7">LAYER 3B · MULTIHOPPER TOKEN-2022 DAG + MAGICBLOCK</text>
+
+      <!-- Compliance strip -->
+      <rect x="584" y="538" width="432" height="28" rx="6" fill="#08242D" stroke="#06B6D4" stroke-opacity="0.45"/>
+      <text x="800" y="556" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#67E8F9">✓ Non-Custodial Token-2022 Wrapper · TRM Labs Screened</text>
+
+      <!-- 3 One-Way Sink Cards -->
+      <rect x="584" y="578" width="134" height="84" rx="8" fill="#0E1525" stroke="#1E293B"/>
+      <rect x="594" y="587" width="54" height="16" rx="4" fill="#08242D" stroke="#06B6D4" stroke-opacity="0.45"/>
+      <text x="621" y="598" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#22D3EE">SINK · MH</text>
+      <text x="594" y="620" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">SOL Gas Vault</text>
+      <text x="594" y="636" class="mono" font-size="9.6" fill="#94A3B8">2 routes · 2 hops</text>
+      <text x="594" y="652" class="mono" font-size="10" font-weight="700" fill="#34D399">1.50 USDC (1x)</text>
+
+      <rect x="733" y="578" width="134" height="84" rx="8" fill="#0E1525" stroke="#1E293B"/>
+      <rect x="743" y="587" width="54" height="16" rx="4" fill="#08242D" stroke="#06B6D4" stroke-opacity="0.45"/>
+      <text x="770" y="598" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#22D3EE">SINK · MH</text>
+      <text x="743" y="620" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">Cold Savings</text>
+      <text x="743" y="636" class="mono" font-size="9.6" fill="#94A3B8">3 routes · 2–3 hops</text>
+      <text x="743" y="652" class="mono" font-size="10" font-weight="700" fill="#34D399">2.25 USDC (1x)</text>
+
+      <rect x="882" y="578" width="134" height="84" rx="8" fill="#0E1525" stroke="#1E293B"/>
+      <rect x="892" y="587" width="66" height="16" rx="4" fill="#172033" stroke="#8B5CF6" stroke-opacity="0.5"/>
+      <text x="925" y="598" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#C4B5FD">SINK · PRIV</text>
+      <text x="892" y="620" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">MagicBlock</text>
+      <text x="892" y="636" class="mono" font-size="9.6" fill="#94A3B8">1 route · Priv SPL</text>
+      <text x="892" y="652" class="mono" font-size="10" font-weight="700" fill="#C4B5FD">0.75 USDC (1x)</text>
+
+      <!-- Blocked circular edges bar -->
+      <rect x="584" y="672" width="432" height="24" rx="5" fill="#250D17" stroke="#F43F5E" stroke-opacity="0.55"/>
+      <text x="800" y="688" text-anchor="middle" class="mono" font-size="9.4" font-weight="600" fill="#FDA4AF">✕ BLOCKED: A→A Self | A→B→A Ring | Sink→Commander Loop</text>
+    </g>
+
+    <!-- Column 3: Ace Data Cloud Hosted MCPs -->
+    <g filter="url(#card-shadow)">
+      <rect x="1072" y="502" width="472" height="210" rx="12" fill="#0B1220" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1.2"/>
+      <text x="1092" y="525" class="mono" font-size="10" font-weight="700" fill="#C4B5FD" letter-spacing="0.7">LAYER 3C · ACE DATA CLOUD HOSTED MCPs</text>
+
+      <!-- 2x2 grid -->
+      <rect x="1092" y="538" width="208" height="58" rx="8" fill="#0E1525" stroke="#1E293B"/>
+      <text x="1104" y="556" class="mono" font-size="9.4" font-weight="700" fill="#A78BFA">STEPS 1–3 · SERP SEARCH</text>
+      <text x="1104" y="572" class="sans" font-size="12.5" font-weight="700" fill="#F8FAFC">Macro, Risk &amp; APY Intel</text>
+      <text x="1104" y="587" class="mono" font-size="9.2" fill="#64748B">serp.mcp.acedata.cloud</text>
+
+      <rect x="1316" y="538" width="208" height="58" rx="8" fill="#0E1525" stroke="#1E293B"/>
+      <text x="1328" y="556" class="mono" font-size="9.4" font-weight="700" fill="#A78BFA">STEP 4 · IMAGE GEN</text>
+      <text x="1328" y="572" class="sans" font-size="12.5" font-weight="700" fill="#F8FAFC">16:9 Infographic Card</text>
+      <text x="1328" y="587" class="mono" font-size="9.2" fill="#64748B">flux / seedream MCP</text>
+
+      <rect x="1092" y="606" width="208" height="58" rx="8" fill="#0E1525" stroke="#1E293B"/>
+      <text x="1104" y="624" class="mono" font-size="9.4" font-weight="700" fill="#A78BFA">STEP 5 · AUDIO / VOICE</text>
+      <text x="1104" y="640" class="sans" font-size="12.5" font-weight="700" fill="#F8FAFC">45s Treasury Recap</text>
+      <text x="1104" y="655" class="mono" font-size="9.2" fill="#64748B">suno.mcp.acedata.cloud*</text>
+
+      <rect x="1316" y="606" width="208" height="58" rx="8" fill="#0E1525" stroke="#1E293B"/>
+      <text x="1328" y="624" class="mono" font-size="9.4" font-weight="700" fill="#A78BFA">STEP 6 · VIDEO GEN</text>
+      <text x="1328" y="640" class="sans" font-size="12.5" font-weight="700" fill="#F8FAFC">5–8s X Motion Clip</text>
+      <text x="1328" y="655" class="mono" font-size="9.2" fill="#64748B">seedance.mcp.acedata.cloud</text>
+
+      <!-- Paid credit audit bar -->
+      <rect x="1092" y="672" width="432" height="24" rx="5" fill="#1C1436" stroke="#8B5CF6" stroke-opacity="0.5"/>
+      <text x="1308" y="688" text-anchor="middle" class="mono" font-size="9.4" font-weight="600" fill="#DDD6FE">AUDIT: mcp.acedata.cloud/mcp · Purchased Credits Only (6 / 5)</text>
+    </g>
+  </g>
+
+  <!-- ==================== CONNECTORS: TIER 3 -> TIER 4 ==================== -->
+  <g id="connectors-3-4">
+    <line x1="292" y1="712" x2="292" y2="750" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+    <rect x="218" y="721" width="148" height="18" rx="4" fill="#070B12" stroke="#10B981" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="292" y="733" text-anchor="middle" class="mono" font-size="9" fill="#34D399">Finalized DeFi Txs</text>
+
+    <line x1="800" y1="712" x2="800" y2="750" stroke="#06B6D4" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+    <rect x="716" y="721" width="168" height="18" rx="4" fill="#070B12" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="800" y="733" text-anchor="middle" class="mono" font-size="9" fill="#22D3EE">Explorer Sigs (1x Vol)</text>
+
+    <line x1="1308" y1="712" x2="1308" y2="750" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-violet)"/>
+    <rect x="1220" y="721" width="176" height="18" rx="4" fill="#070B12" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="1308" y="733" text-anchor="middle" class="mono" font-size="9" fill="#C4B5FD">Paid Receipts &amp; Media</text>
+  </g>
+
+  <!-- ==================== TIER 4: STEVE ARENA & COMPANION VERIFIER ==================== -->
+  <g id="tier-4">
+    <!-- Steve Arena & Track Readiness -->
+    <g filter="url(#card-shadow)">
+      <rect x="56" y="756" width="980" height="92" rx="12" fill="#0E1525" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.3"/>
+      <rect x="56" y="756" width="4" height="92" rx="2" fill="#F59E0B"/>
+      <text x="76" y="778" class="mono" font-size="10" font-weight="700" fill="#FBBF24" letter-spacing="0.7">LAYER 4 · VERIFIED MAINNET LEADERBOARD &amp; SUPERTEAM EARN EVIDENCE</text>
+      <text x="76" y="798" class="sans" font-size="16" font-weight="700" fill="#F8FAFC">Steve Arena Leaderboard — 3-Track Qualification Matrix</text>
+
+      <rect x="76" y="808" width="302" height="29" rx="6" fill="#09101E" stroke="#10B981" stroke-opacity="0.45"/>
+      <text x="90" y="826" class="mono" font-size="10" font-weight="700" fill="#34D399">MAIN · 250 USDC</text>
+      <text x="206" y="826" class="mono" font-size="9.5" fill="#94A3B8">25.50 retained &gt;= 20</text>
+
+      <rect x="392" y="808" width="308" height="29" rx="6" fill="#09101E" stroke="#06B6D4" stroke-opacity="0.45"/>
+      <text x="406" y="826" class="mono" font-size="10" font-weight="700" fill="#22D3EE">MULTIHOPPER · 125</text>
+      <text x="538" y="826" class="mono" font-size="9.5" fill="#94A3B8">5 routes · 3.75 USDC</text>
+
+      <rect x="714" y="808" width="302" height="29" rx="6" fill="#09101E" stroke="#8B5CF6" stroke-opacity="0.45"/>
+      <text x="728" y="826" class="mono" font-size="10" font-weight="700" fill="#C4B5FD">ACE CLOUD · $125</text>
+      <text x="854" y="826" class="mono" font-size="9.5" fill="#94A3B8">6 paid calls &gt;= 5</text>
+    </g>
+
+    <!-- Horizontal dashed link to Companion Verifier -->
+    <line x1="1036" y1="802" x2="1064" y2="802" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+
+    <!-- Companion Verifier Panel -->
+    <g filter="url(#card-shadow)">
+      <rect x="1072" y="756" width="472" height="92" rx="12" fill="#0E1525" stroke="#334155" stroke-width="1.2"/>
+      <rect x="1540" y="756" width="4" height="92" rx="2" fill="#10B981"/>
+      <text x="1092" y="778" class="mono" font-size="10" font-weight="700" fill="#94A3B8" letter-spacing="0.7">COMPANION SUITE · READ-ONLY</text>
+      <text x="1092" y="798" class="sans" font-size="16" font-weight="700" fill="#F8FAFC">Next.js 15 Dashboard &amp; CLI</text>
+      <text x="1092" y="818" class="mono" font-size="10" fill="#CBD5E1">7 Views · HTTPS RPC Check · SUBMISSION.md Export</text>
+      <text x="1092" y="835" class="mono" font-size="9.5" fill="#34D399">pnpm test  ·  aegis:simulate  ·  aegis:verify  ·  aegis:export</text>
+    </g>
+  </g>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <g id="footer">
+    <circle cx="64" cy="868" r="4" fill="#10B981"/>
+    <text x="74" y="872" class="mono" font-size="9.8" fill="#94A3B8">Yield / SAP MCP</text>
+
+    <circle cx="196" cy="868" r="4" fill="#06B6D4"/>
+    <text x="206" y="872" class="mono" font-size="9.8" fill="#94A3B8">MultiHopper DAG</text>
+
+    <circle cx="328" cy="868" r="4" fill="#8B5CF6"/>
+    <text x="338" y="872" class="mono" font-size="9.8" fill="#94A3B8">Ace Data Cloud MCP</text>
+
+    <circle cx="480" cy="868" r="4" fill="#F59E0B"/>
+    <text x="490" y="872" class="mono" font-size="9.8" fill="#94A3B8">Guardrails / Arena</text>
+
+    <circle cx="624" cy="868" r="4" fill="#F43F5E"/>
+    <text x="634" y="872" class="mono" font-size="9.8" fill="#94A3B8">Blocked Cycles</text>
+
+    <text x="752" y="872" class="mono" font-size="9.2" fill="#64748B">*Confirm voice/audio MCP toggle in Steve Capital UI</text>
+
+    <text x="1544" y="872" text-anchor="end" class="mono" font-size="9.8" fill="#64748B">@OOBEonSol · @SteveCapitalOS · @Multihopper · @acedatacloud</text>
+  </g>
+</svg>

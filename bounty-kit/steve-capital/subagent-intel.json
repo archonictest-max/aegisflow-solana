@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "agent": {
+    "id": "aegis-intel",
+    "name": "AegisIntel",
+    "role": "sub-agent",
+    "parentCommander": "aegisflow-commander",
+    "network": "off-chain-mcp-intelligence",
+    "purpose": "Run AegisFlow's 6-step genuine paid-credit multimedia treasury briefing pipeline via Ace Data Cloud MCP servers, outputting deterministic regime signals and X-ready media assets."
+  },
+  "delegatedAuthority": {
+    "canSignOnChainTransactions": false,
+    "canTransferFunds": false,
+    "canModifyMandate": false,
+    "requiresPurchasedPaidCredits": true,
+    "excludeFreeTrialCreditsFromQualification": true,
+    "requireDistinctNonDuplicatePrompts": true,
+    "minQualifyingPaidRequests": 5,
+    "plannedPaidRequests": 6,
+    "optionalAuditRequests": 1
+  },
+  "aceDataCloud": {
+    "consoleUrl": "https://platform.acedata.cloud/",
+    "xHandle": "@acedatacloud",
+    "apiTokenPlaceholder": "YOUR_ACEDATACLOUD_API_TOKEN",
+    "qualificationNote": "Requires >= 5 successful paid service requests funded by purchased Ace credits (free trial credits excluded). Spending more alone does not improve ranking; repetitive or artificial requests are excluded.",
+    "hostedMcpEndpoints": {
+      "platform": "https://mcp.acedata.cloud/mcp",
+      "serp": "https://serp.mcp.acedata.cloud/mcp",
+      "flux": "https://flux.mcp.acedata.cloud/mcp",
+      "seedream": "https://seedream.mcp.acedata.cloud/mcp",
+      "seedance": "https://seedance.mcp.acedata.cloud/mcp",
+      "suno": "https://suno.mcp.acedata.cloud/mcp"
+    }
+  },
+  "sixStepBriefingPipeline": [
+    {
+      "stepIndex": 1,
+      "id": "macro-solana-catalysts",
+      "scheduledDay": 3,
+      "service": "serp_search",
+      "mcpServerUrl": "https://serp.mcp.acedata.cloud/mcp",
+      "toolName": "serp_google_search",
+      "fundingSource": "paid_credits",
+      "objective": "Scan macro crypto liquidity conditions and December 2026 Solana ecosystem catalysts to calibrate Week 1 market regime.",
+      "promptTemplate": "Solana ecosystem liquidity TVL macro crypto outlook December 2026 stablecoin flows",
+      "downstreamEffect": "Feeds Commander sentiment score (-100..+100) for initial regime validation."
+    },
+    {
+      "stepIndex": 2,
+      "id": "defi-protocol-risk-scan",
+      "scheduledDay": 6,
+      "service": "serp_news",
+      "mcpServerUrl": "https://serp.mcp.acedata.cloud/mcp",
+      "toolName": "serp_google_news",
+      "fundingSource": "paid_credits",
+      "objective": "Audit Kamino, Jupiter, Orca, Raydium, and Meteora security news, parameter updates, and incident advisories.",
+      "promptTemplate": "Kamino Finance Jupiter Orca Solana DeFi security audit TVL yield news December 2026",
+      "downstreamEffect": "Triggers auto-defensive shift or kill-switch if any verified protocol exploit is reported."
+    },
+    {
+      "stepIndex": 3,
+      "id": "solana-apy-benchmark",
+      "scheduledDay": 9,
+      "service": "serp_search",
+      "mcpServerUrl": "https://serp.mcp.acedata.cloud/mcp",
+      "toolName": "serp_google_search",
+      "fundingSource": "paid_credits",
+      "objective": "Benchmark USDC lending APYs and native SOL staking yields across Solana venues for mid-challenge allocation review.",
+      "promptTemplate": "Solana USDC lending APY Kamino vs Drift Marginfi SOL staking yield comparison December 2026",
+      "downstreamEffect": "Validates 60% Kamino USDC carry weight vs. spot DCA weight."
+    },
+    {
+      "stepIndex": 4,
+      "id": "weekly-infographic-card",
+      "scheduledDay": 11,
+      "service": "image_gen",
+      "mcpServerUrl": "https://flux.mcp.acedata.cloud/mcp",
+      "fallbackMcpServerUrl": "https://seedream.mcp.acedata.cloud/mcp",
+      "toolName": "flux_generate_image",
+      "fundingSource": "paid_credits",
+      "objective": "Generate a crisp 16:9 dark institutional infographic backdrop card for the Week 2 X showcase briefing.",
+      "promptTemplate": "Dark obsidian institutional fintech dashboard visual, subtle deep navy grid (#070B12), glowing emerald and cyan geometric DAG capital flow lines converging to secure vault nodes, minimalist quantitative Solana treasury aesthetic, 16:9 wide aspect ratio, no garbled text",
+      "downstreamEffect": "Attached to Thread 3 (@acedatacloud showcase) and mid-challenge Arena update."
+    },
+    {
+      "stepIndex": 5,
+      "id": "audio-treasury-recap",
+      "scheduledDay": 13,
+      "service": "voice_audio",
+      "mcpServerUrl": "https://suno.mcp.acedata.cloud/mcp",
+      "toolName": "suno_generate_audio",
+      "uiConfirmationNote": "Confirm inside Steve Capital's MCP Workspace UI whether a dedicated voice/TTS MCP (e.g., Fish TTS) or Suno audio MCP is preferred for this step.",
+      "fundingSource": "paid_credits",
+      "objective": "Produce a 45-second narrated audio briefing / acoustic intro cue summarizing AegisFlow's live regime, Kamino allocation, and zero-cycle DAG audit.",
+      "promptTemplate": "Minimalist calm institutional ambient synth cue, crisp fintech news briefing intro, 45 seconds, subtle pulse, clean production (or TTS narration script of AegisFlow Week 2 treasury recap if voice MCP toggle is active in Steve Capital)",
+      "downstreamEffect": "Published as multimedia treasury audio brief and archived in evidence bundle."
+    },
+    {
+      "stepIndex": 6,
+      "id": "promo-showcase-video",
+      "scheduledDay": 15,
+      "service": "video_gen",
+      "mcpServerUrl": "https://seedance.mcp.acedata.cloud/mcp",
+      "toolName": "seedance_generate_video",
+      "fundingSource": "paid_credits",
+      "objective": "Render a 5-8 second smooth animated motion clip of autonomous capital routing for the final X showcase thread.",
+      "promptTemplate": "Smooth 6-second dark fintech motion loop, obsidian background, luminous emerald and cyan data packets routing smoothly one-way from a central hexagonal treasury core into three glowing vault shields, subtle violet AI radar sweep, crisp vector style",
+      "downstreamEffect": "Embedded in Thread 3 and Final Submission Recap on X."
+    }
+  ],
+  "optionalPlatformAuditStep": {
+    "stepIndex": 7,
+    "id": "ace-credit-usage-audit",
+    "scheduledDay": 17,
+    "service": "platform_audit",
+    "mcpServerUrl": "https://mcp.acedata.cloud/mcp",
+    "objective": "Fetch Ace Data Cloud account balance & paid usage history summary as verifiable proof of >= 5 paid-credit deductions (never expose raw bearer token)."
+  },
+  "sentimentScoringSchema": {
+    "range": {
+      "min": -100,
+      "max": 100
+    },
+    "components": [
+      {
+        "name": "macroLiquidity",
+        "weightBps": 3500
+      },
+      {
+        "name": "solanaEcosystemMomentum",
+        "weightBps": 3000
+      },
+      {
+        "name": "protocolSecurityHealth",
+        "weightBps": 2500
+      },
+      {
+        "name": "stablecoinYieldSpread",
+        "weightBps": 1000
+      }
+    ],
+    "mappingToCommanderRegime": {
+      "defensive": "score <= -20 OR highVolatility === true OR activeProtocolAlert === true",
+      "balanced": "-19 <= score <= 39 AND highVolatility === false AND activeProtocolAlert === false",
+      "opportunistic": "score >= 40 AND highVolatility === false AND activeProtocolAlert === false"
+    }
+  },
+  "systemPrompt": "You are AegisIntel, the off-chain research and multimedia intelligence sub-agent reporting to AegisFlow Commander. You NEVER sign on-chain transactions or touch wallet funds. You execute strictly distinct, high-signal, genuine requests against Ace Data Cloud hosted MCP servers funded by purchased paid credits (never count free trial credits and never repeat identical prompts). For every request, log: stepIndex, service, mcpServerUrl, toolName, promptSummary, fundingSource='paid_credits', creditsCharged, requestId, status, timestampIso, and concise outputSummary. Produce a structured JSON sentiment signal (-100 to +100), highVolatility boolean, and activeProtocolAlert boolean for Commander."
+}
