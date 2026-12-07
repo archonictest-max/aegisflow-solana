@@ -14,7 +14,7 @@
 
 ![AegisFlow — Autonomous Solana Micro-Treasury and Routing Sentinel Architecture](./public/diagrams/aegisflow-architecture.svg)
 
-*Mermaid source: [`bounty-kit/diagrams/architecture.mmd`](./bounty-kit/diagrams/architecture.mmd)*
+*Mermaid source: [`bounty-kit/diagrams/architecture.mmd`](./bounty-kit/diagrams/architecture.mmd) · X-ready raster export (`1600×900` PNG): [`public/diagrams/aegisflow-architecture.png`](./public/diagrams/aegisflow-architecture.png)*
 
 ### 4-Agent Hierarchy & Least-Privilege Boundaries
 
@@ -62,7 +62,7 @@ Built with **Next.js 15 (App Router, React 19, TypeScript strict)**, **Tailwind 
 | `/router` | **MultiHopper DAG Studio** | Visual node-and-edge SVG DAG, unique-principal-counted-once calculator, TRM Labs flag, and interactive **Inject Circular Loop** demo to prove real-time cycle rejection. |
 | `/intel` | **Ace Data Cloud Intel Studio** | 6-step multimedia paid briefing deck (`SERP Search`, `SERP News`, `APY Benchmark`, `Infographic Image`, `Audio/Voice Recap`, `Short Video Clip`), paid-credit counter (`0/5 → 6/5`), prompt-uniqueness checker, dry-run preview, and receipt logger. |
 | `/simulator` | **18-Day Treasury & Fee Simulator** | Deterministic projection engine (zero `Math.random()`) modeling Dec 6 → Dec 24, 2026 across 4 market scenarios (`Sideways`, `SOL Rally`, `SOL Pullback`, `Volatile`) × 3 regimes. |
-| `/verify` | **Live Mainnet Evidence Verifier** | Read-only Solana mainnet JSON-RPC balance (`>= 20 USDC` eq.) & batch tx signature verifier (`<= 25`/call), Ace paid receipt checker, X `@handle` regex validator, and downloadable `SUBMISSION.md` + `evidence-bundle.json`. |
+| `/verify` | **Live Mainnet Evidence Verifier** | Read-only Solana mainnet JSON-RPC balance (`>= 20 USDC` eq.) & batch tx signature verifier (`<= 25`/call), Ace paid receipt checker, X `@handle` regex validator, exact **4-field Superteam Earn quick-paste kit**, and downloadable `SUBMISSION.md` + `evidence-bundle.json`. |
 | `/playbook` | **Deploy Kit, Playbook & X Threads** | Interactive Day 1–18 checklist (`localStorage` persisted), copy-paste Steve Capital configs & MCP JSON snippets, and X thread cards with `<= 280` character badges. |
 
 ### API Routes (`src/app/api/**`)
@@ -87,8 +87,9 @@ Built with **Next.js 15 (App Router, React 19, TypeScript strict)**, **Tailwind 
 | [`bounty-kit/playbook/18-day-arena-schedule.md`](./bounty-kit/playbook/18-day-arena-schedule.md) | Day-by-day execution calendar from Dec 6 to Dec 24, 2026 (22:59 UTC) with fee budget |
 | [`bounty-kit/browser-onboarding-guide.md`](./bounty-kit/browser-onboarding-guide.md) | Step-by-step Phase 2 browser setup manual for Steve Capital, MultiHopper & Ace Data Cloud |
 | [`bounty-kit/social/x-threads.md`](./bounty-kit/social/x-threads.md) | Publication-ready X threads & update templates — every tweet verified `<= 280` chars |
-| [`bounty-kit/SUBMISSION-TEMPLATE.md`](./bounty-kit/SUBMISSION-TEMPLATE.md) | Superteam Earn fill-in-the-blanks checklist mapped 1-to-1 to all 3 tracks |
+| [`bounty-kit/SUBMISSION-TEMPLATE.md`](./bounty-kit/SUBMISSION-TEMPLATE.md) | Top-of-file **4-field Superteam Earn modal quick-paste kit** + complete fill-in-the-blanks checklist mapped 1-to-1 to all 3 tracks |
 | [`bounty-kit/diagrams/architecture.mmd`](./bounty-kit/diagrams/architecture.mmd) | Mermaid flowchart source |
+| [`public/diagrams/aegisflow-architecture.png`](./public/diagrams/aegisflow-architecture.png) | X upload-ready `1600×900` dark-mode PNG export of [`aegisflow-architecture.svg`](./public/diagrams/aegisflow-architecture.svg) |
 
 ---
 

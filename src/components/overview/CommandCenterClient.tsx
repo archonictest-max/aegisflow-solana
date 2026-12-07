@@ -18,6 +18,7 @@ import { ModeBanner } from "@/components/layout/ModeBanner";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { MetricTile } from "@/components/ui/MetricTile";
+import { DownloadDiagramPngButton } from "@/components/ui/DownloadDiagramPngButton";
 import { AgentTopologySvg } from "@/components/overview/AgentTopologySvg";
 import { TrackReadinessGrid } from "@/components/overview/TrackReadinessGrid";
 import { AllocationBar } from "@/components/overview/AllocationBar";
@@ -344,17 +345,24 @@ export function CommandCenterClient({
         <Card accent="cyan" className="lg:col-span-7">
           <CardHeader
             title="16:9 Vector Architecture Blueprint"
-            subtitle="High-resolution dark-mode SVG ready to attach to your X showcase threads and Superteam Earn submission."
+            subtitle="High-resolution dark-mode vector diagram. Export as a 1600×900 PNG for X / Twitter uploads (X rejects raw .svg files)."
             action={
-              <a
-                href="/diagrams/aegisflow-architecture.svg"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#090F1B] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-200"
-              >
-                <span>Open Full SVG</span>
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <DownloadDiagramPngButton
+                  label="Download PNG (1600×900)"
+                  variant="cyan"
+                  size="xs"
+                />
+                <a
+                  href="/diagrams/aegisflow-architecture.svg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#090F1B] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-200"
+                >
+                  <span>Open SVG</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
             }
           />
           <div className="overflow-hidden rounded-xl border border-[#1E293B] bg-[#070B12]">

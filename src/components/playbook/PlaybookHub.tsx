@@ -14,6 +14,7 @@ import { ModeBanner } from "@/components/layout/ModeBanner";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { DownloadDiagramPngButton } from "@/components/ui/DownloadDiagramPngButton";
 import { downloadTextFile } from "@/components/shared/download";
 import {
   readStoredPlaybookDays,
@@ -423,6 +424,25 @@ export function PlaybookHub() {
       {/* TAB 3: X Threads with Live 280-Char Counter */}
       {activeTab === "threads" ? (
         <div className="space-y-5">
+          {/* X Media Upload Helper Banner */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-500/30 bg-violet-500/8 px-4 py-3">
+            <div className="min-w-0 flex-1 text-xs">
+              <div className="font-semibold text-violet-100">
+                Attach the 16:9 Architecture Visual to Tweet 1
+              </div>
+              <p className="mt-0.5 text-[11px] text-[#94A3B8]">
+                X / Twitter rejects raw <code>.svg</code> uploads — export a
+                crisp dark-background <code>1600×900</code> PNG rendered
+                directly from <code>aegisflow-architecture.svg</code>.
+              </p>
+            </div>
+            <DownloadDiagramPngButton
+              label="Download X-Ready PNG (1600×900)"
+              variant="violet"
+              size="sm"
+            />
+          </div>
+
           {X_THREAD_PRESETS.map((thread) => {
             const fullText = thread.tweets
               .map((t, i) => `${i + 1}/${thread.tweets.length}\n${t}`)

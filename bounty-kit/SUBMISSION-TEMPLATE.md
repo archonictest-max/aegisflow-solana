@@ -4,7 +4,80 @@
 > **Sponsor:** OOBE Protocol ([oobeprotocol.ai](https://www.oobeprotocol.ai/) · [steve.oobeprotocol.ai](https://steve.oobeprotocol.ai/))  
 > **Hard Deadline:** **December 24, 2026 at 10:59 PM UTC** (`2026-12-24T22:59:00Z`)  
 > **Winner Announcement:** By **January 10, 2027**  
-> **How to use:** Replace every `<...>` placeholder with verified live data (or auto-generate this report from AegisFlow's `/verify` page or `pnpm aegis:export`). **Never include private keys, seed phrases, or raw API bearer tokens.**
+> **How to use:** Replace every `<...>` placeholder with verified live data (or auto-generate and copy each modal field directly from AegisFlow's `/verify` page or `pnpm aegis:export`). **Never include private keys, seed phrases, or raw API bearer tokens.**
+
+---
+
+## Quick Paste: Exact 4 Superteam Earn Modal Fields
+
+> **Submission Notice:** You can edit this submission until the bounty deadline (**December 24, 2026 at 10:59 PM UTC**). Submitting consumes **1 Superteam Earn credit**. Replace every `<...>` placeholder with your real public URL, funded Steve Capital agent wallet (`>= 20 USDC` eq.), finalized mainnet transaction signatures, and live X URLs before clicking **Submit**.
+
+### Field 1 — `Link to Your Submission *` *(required)*
+> *"Make sure this link is accessible by everyone!"* — Use your **public** Vercel dashboard URL (preferred) or public GitHub repository URL. **Never** submit `localhost` or `127.0.0.1`.
+
+```text
+https://<YOUR_PUBLIC_VERCEL_URL_OR_GITHUB_REPO_URL>
+```
+
+### Field 2 — `Tweet Link` *(optional — recommended for all 3 tracks)*
+> Paste your primary **public** X launch thread URL (Thread 1) tagging `@OOBEonSol`, `@SteveCapitalOS`, `@Multihopper`, and `@acedatacloud`.
+
+```text
+https://x.com/<YOUR_X_HANDLE>/status/<LAUNCH_THREAD_TWEET_ID>
+```
+
+### Field 3 — `Share your agent wallet address + any transaction link on Solana explorer / solscan if relevant. *` *(required)*
+> Includes your Steve Capital agent wallet public address plus both **Solana Explorer** and **Solscan** links for Main Bounty activity and qualifying non-circular **MultiHopper** routes.
+
+```text
+Agent Wallet (Solana Mainnet): <YOUR_AGENT_WALLET_PUBKEY>
+- Solana Explorer: https://explorer.solana.com/address/<YOUR_AGENT_WALLET_PUBKEY>
+- Solscan: https://solscan.io/account/<YOUR_AGENT_WALLET_PUBKEY>
+
+Initial Funding (>= 20 USDC eq.):
+- Explorer: https://explorer.solana.com/tx/<FUNDING_TX_SIG>
+- Solscan: https://solscan.io/tx/<FUNDING_TX_SIG>
+
+Main Track DeFi Transactions (Kamino Yield + DEX Micro-DCA):
+- Kamino Supply #1: https://explorer.solana.com/tx/<KAMINO_TX1_SIG> | https://solscan.io/tx/<KAMINO_TX1_SIG>
+- DEX Micro-DCA #1: https://explorer.solana.com/tx/<DCA_TX1_SIG> | https://solscan.io/tx/<DCA_TX1_SIG>
+
+MultiHopper Non-Circular DAG Routes (Token-2022 + TRM Labs, principal counted 1x):
+- Route #1 (commander -> gas_reserve, <2> hops, <0.75> USDC): https://explorer.solana.com/tx/<MH_TX1_SIG> | https://solscan.io/tx/<MH_TX1_SIG>
+- Route #2 (commander -> cold_savings, <3> hops, <0.75> USDC): https://explorer.solana.com/tx/<MH_TX2_SIG> | https://solscan.io/tx/<MH_TX2_SIG>
+- MagicBlock Private Reserve (optional): https://explorer.solana.com/tx/<MB_TX_SIG> | https://solscan.io/tx/<MB_TX_SIG>
+```
+
+### Field 4 — `Anything Else?` *(optional — high-signal proof summary for judges)*
+> Concise copy-paste block linking your GitHub repo, dedicated MultiHopper & Ace Data Cloud X threads, Ace Data Cloud MCP + `>= 5` paid request proof, Steve Arena snapshot, architecture diagram, and 4-agent summary.
+
+```text
+Project: AegisFlow — Autonomous Solana Micro-Treasury & Routing Sentinel (competing in all 3 tracks: Main Bounty, MultiHopper, Ace Data Cloud).
+
+4-Agent Hierarchy (Steve Capital OS):
+- AegisFlow Commander: 10 deterministic guardrails (6 USDC max tx, 10 USDC/day, <= 50 bps slip, >= 0.025 SOL gas, 5% 7d drawdown stop, 12h reverse-swap cooldown, kill-switch) & dynamic regimes (Defensive 70/10/10/10, Balanced 60/20/10/10, Opportunistic 45/35/10/10).
+- AegisYield: Supply-only Kamino USDC lending + guarded Jupiter/Orca/Meteora/Raydium micro-DCA (zero borrow, zero external transfers).
+- AegisRouter: Strict one-way MultiHopper Token-2022 DAG splits (3-color DFS + Kahn's cycle check, TRM Labs screened, principal counted 1x) + MagicBlock private SPL payout.
+- AegisIntel: Read-only (0 signing keys) 6-step paid Ace Data Cloud MCP pipeline (SERP Search/News, Flux/Seedream infographic, Audio/Voice brief, Seedance motion loop, platform audit).
+
+Key Links & Proofs:
+- Public GitHub Repo: <GITHUB_REPO_URL>
+- Live Companion Dashboard (7 views + read-only RPC verifier): <VERCEL_APP_URL>
+- Architecture Diagram: <VERCEL_APP_URL>/diagrams/aegisflow-architecture.svg
+- Steve Arena Profile / Rank Snapshot: <ARENA_PROFILE_URL_OR_SCREENSHOT_LINK>
+
+Dedicated Partner X Threads (all public):
+- MultiHopper Thread (@Multihopper @OOBEonSol @SteveCapitalOS): <X_THREAD_2_URL>
+- Ace Data Cloud Thread (@acedatacloud @OOBEonSol @SteveCapitalOS): <X_THREAD_3_URL>
+- Final Recap Post: <X_RECAP_URL>
+
+Ace Data Cloud Paid Credits Proof (>= 5 distinct paid requests, free trial excluded):
+- Purchased Credit & MCP Connection Proof (tokens masked): <ACE_PROOF_SCREENSHOT_URL>
+- Completed Paid Requests (<6>/5): <REQ_ID_1>, <REQ_ID_2>, <REQ_ID_3>, <REQ_ID_4>, <REQ_ID_5>, <REQ_ID_6>
+- Multimedia Briefing Outputs (infographic / audio / video): <ACE_MEDIA_LINKS>
+
+Compliance: Zero wash trading, zero circular or self-transfers, unique MultiHopper principal counted once, retained agent equity >= 20 USDC eq.
+```
 
 ---
 
