@@ -2,7 +2,9 @@
 
 **AegisFlow** is a 4-agent autonomous Solana micro-treasury system, deterministic policy/anti-wash engine, live read-only mainnet evidence verifier, companion Next.js 15 dashboard, and complete deployment kit built for **OOBE Protocol's Steve Capital Agent Challenge** on Superteam Earn.
 
+- **Live Public Dashboard (Netlify):** [https://aegisflow-solana.netlify.app](https://aegisflow-solana.netlify.app) *(public, read-only safe, configured via [`netlify.toml`](./netlify.toml))*
 - **Challenge Listing:** [Build an Autonomous Capital Agent on Solana & Compete for $500 in Rewards](https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards)
+- **Active Live Tracks:** **Main Bounty (250 USDC)** + **MultiHopper Routing Track (125 USDC)** *(Ace Data Cloud MCP module is included as an optional extensible dry-run/live pipeline)*
 - **Sponsor & Platform:** [OOBE Protocol](https://www.oobeprotocol.ai/) · [Steve Capital OS](https://steve.oobeprotocol.ai/)
 - **Submission Deadline:** **December 24, 2026 at 10:59 PM UTC** (`2026-12-24T22:59:00Z`)
 - **Winner Announcement:** By **January 10, 2027**
