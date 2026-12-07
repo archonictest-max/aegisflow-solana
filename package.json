@@ -2,6 +2,7 @@
   "name": "aegisflow",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.28.1",
   "description": "Autonomous Solana Micro-Treasury & Routing Sentinel for OOBE Protocol's Steve Capital Agent Challenge",
   "scripts": {
     "dev": "next dev",
